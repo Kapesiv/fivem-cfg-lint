@@ -1,0 +1,32 @@
+{
+  "name": "fivem-cfg-lint",
+  "version": "1.0.0",
+  "description": "Zero-dependency FiveM (FXServer) server.cfg linter CLI and GitHub Action. Catches oxmysql/ox_lib/Qbox/QBCore/ESX load-order bugs, OneSync errors, and leaked keys.",
+  "type": "module",
+  "main": "src/lint.mjs",
+  "bin": {
+    "fivem-cfg-lint": "bin/fivem-cfg-lint.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/lint.test.mjs"
+  },
+  "keywords": [
+    "fivem",
+    "fxserver",
+    "cfx",
+    "server-cfg",
+    "linter",
+    "qbox",
+    "qbcore",
+    "esx",
+    "ox_lib",
+    "oxmysql",
+    "github-action"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kapesiv/fivem-cfg-lint.git"
+  },
+  "homepage": "https://coalhosting.com/tools/fivem-server-cfg-validator"
+}

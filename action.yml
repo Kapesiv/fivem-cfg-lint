@@ -1,0 +1,28 @@
+name: "FiveM server.cfg Linter"
+description: "Lint FXServer server.cfg for oxmysql/ox_lib/framework load order, OneSync, endpoint issues, and accidental secret leaks."
+branding:
+  icon: "check-circle"
+  color: "green"
+inputs:
+  file:
+    description: "Path to server.cfg"
+    required: false
+    default: "server.cfg"
+  check-secrets:
+    description: "Fail if real sv_licenseKey, steam_webApiKey, or MySQL password is committed"
+    required: false
+    default: "true"
+  strict:
+    description: "Fail on warnings as well as errors"
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Run fivem-cfg-lint
+      shell: bash
+      run: |
+        FLAGS=""
+        if [ "${{ inputs.check-secrets }}" = "true" ]; then FLAGS="$FLAGS --check-secrets"; fi
+        if [ "${{ inputs.strict }}" = "true" ]; then FLAGS="$FLAGS --strict"; fi
+        node "${{ github.action_path }}/bin/fivem-cfg-lint.mjs" "${{ inputs.file }}" $FLAGS
